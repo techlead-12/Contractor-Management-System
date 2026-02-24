@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Contractor Management System{% endblock %}
+
+{% block extra_css %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="header-section mb-4">
+    <h1>Welcome, {{ session.username }}!</h1>
+    <p class="text-secondary">Here is an overview of the system.</p>
+</div>
+
+<div class="row"
+    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+    <div class="card" style="text-align: center;">
+        <i class="fas fa-file-contract fa-3x mb-3" style="color: var(--primary);"></i>
+        <h3>{{ stats.tenders }}</h3>
+        <p>Active Tenders</p>
+    </div>
+    <div class="card" style="text-align: center;">
+        <i class="fas fa-indian-rupee-sign fa-3x mb-3" style="color: var(--success);"></i>
+        <h3>₹{{ "{:,.2f}".format(stats.budget) }}</h3>
+        <p>Total Budget</p>
+    </div>
+    <div class="card" style="text-align: center;">
+        <i class="fas fa-comments fa-3x mb-3" style="color: var(--info);"></i>
+        <h3>{{ stats.feedback }}</h3>
+        <p>Citizen Feedbacks</p>
+    </div>
+</div>
+
+<div class="grid-container"
+    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+    <div class="card">
+        <h3><i class="fas fa-plus-circle"></i> Quick Actions</h3>
+        <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem;">
+            <a href="/add_tender" class="btn btn-primary"><i class="fas fa-plus"></i> Add New Tender</a>
+            <a href="/add_review" class="btn btn-success"><i class="fas fa-pen"></i> Submit Feedback</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3><i class="fas fa-tasks"></i> Management</h3>
+        <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem;">
+            <a href="/update_tender" class="btn btn-primary"><i class="fas fa-edit"></i> Update Tenders</a>
+            <a href="/manage_contractor" class="btn btn-primary"><i class="fas fa-user-tie"></i> Manage Contractors</a>
+            <a href="/manage_reviews" class="btn btn-primary"><i class="fas fa-list-check"></i> Manage Reviews</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3><i class="fas fa-chart-pie"></i> Data Overview</h3>
+        <canvas id="myChart" style="max-height: 300px;"></canvas>
+    </div>
+
+    <div class="card">
+        <h3><i class="fas fa-chart-line"></i> Analysis</h3>
+        <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem;">
+            <a href="/view_budget" class="btn btn-primary"><i class="fas fa-chart-pie"></i> Budget Distribution</a>
+            <a href="/view_tenders" class="btn btn-primary"><i class="fas fa-table"></i> All Data</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const ctx = document.getElementById('myChart').getContext('2d');
+    const myChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Tenders', 'Feedback', 'Other'],
+            datasets: [{
+                data: [{{ stats.tenders }}, {{ stats.feedback }}, 10],
+        backgroundColor: ['#6366f1', '#10b981', '#64748b'],
+        borderWidth: 0
+    }]
+        },
+    options: {
+        responsive: true,
+            plugins: {
+            legend: { position: 'bottom' }
+        }
+    }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Citizen Feedback - CONman{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2><i class="fas fa-comments"></i> Citizen Feedback</h2>
+        <a href="/add_review" class="btn btn-success"><i class="fas fa-pen"></i> Submit New Review</a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+        {% for review in feedback %}
+        <div class="card" style="background: rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.6);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                <div>
+                    <h4 style="margin: 0;">{{ review.name }}</h4>
+                    <small class="text-secondary">{{ review.area }}, {{ review.region }}</small>
+                </div>
+                <span class="badge"
+                    style="background: var(--info); color: white; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.75rem;">
+                    {{ review.experience_with_project }}
+                </span>
+            </div>
+            <p style="font-style: italic; color: var(--dark);">"{{ review.reviews_on_project }}"</p>
+            <div style="margin-top: 1rem; text-align: right;">
+                <small>Citizen ID: {{ review.person_id }}</small>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination mt-4" style="display: flex; justify-content: center; gap: 1rem; margin-top: 2rem;">
+        {% if page > 1 %}
+        <a href="?page={{ page - 1 }}" class="btn btn-secondary btn-sm">Previous</a>
+        {% endif %}
+        <span style="align-self: center;">Page {{ page }} of {{ (total // per_page) + 1 }}</span>
+        {% if page * per_page < total %} <a href="?page={{ page + 1 }}" class="btn btn-secondary btn-sm">Next</a>
+            {% endif %}
+    </div>
+</div>
+{% endblock %}

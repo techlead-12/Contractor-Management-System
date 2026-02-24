@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Submit Review - CONman{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 700px; margin: 0 auto;">
+    <h2 class="mb-4"><i class="fas fa-pen-nib"></i> Submit Citizen Feedback</h2>
+    <form method="POST">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div class="form-group">
+                <label for="person_id">Citizen ID (Alphanumeric)</label>
+                <input type="text" id="person_id" name="person_id" class="form-control" required
+                    placeholder="e.g. C051">
+            </div>
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="area">Area</label>
+                <input type="text" id="area" name="area" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="region">Region (State)</label>
+                <input type="text" id="region" name="region" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="birth_date">Date of Birth</label>
+                <input type="date" id="birth_date" name="birth_date" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="experience_with_project">Overall Experience</label>
+                <select id="experience_with_project" name="experience_with_project" class="form-control">
+                    <option value="Very Satisfied">Very Satisfied</option>
+                    <option value="Satisfied">Satisfied</option>
+                    <option value="Average">Average</option>
+                    <option value="Dissatisfied">Dissatisfied</option>
+                    <option value="Very Dissatisfied">Very Dissatisfied</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group mt-3">
+            <label for="reviews_on_project">Your Detailed Review</label>
+            <textarea id="reviews_on_project" name="reviews_on_project" class="form-control" rows="4" required
+                placeholder="Tell us about your experience with the project..."></textarea>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-success w-100">Submit Review</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

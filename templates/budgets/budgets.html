@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Budget Distribution - CONman{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 class="mb-4"><i class="fas fa-chart-pie"></i> Project Budget Distribution</h2>
+
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 2px solid var(--secondary); text-align: left;">
+                    <th style="padding: 1rem;">Project ID</th>
+                    <th style="padding: 1rem;">Tender ID</th>
+                    <th style="padding: 1rem;">Region</th>
+                    <th style="padding: 1rem;">Labour Cost</th>
+                    <th style="padding: 1rem;">Material Cost</th>
+                    <th style="padding: 1rem;">Equipment Cost</th>
+                    <th style="padding: 1rem;">Total Distribution</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for budget in budgets %}
+                <tr style="border-bottom: 1px solid rgba(0,0,0,0.1);">
+                    <td style="padding: 1rem;">{{ budget.project_id }}</td>
+                    <td style="padding: 1rem;">{{ budget.tender_id }}</td>
+                    <td style="padding: 1rem;">{{ budget.region }}</td>
+                    <td style="padding: 1rem;">₹{{ "{:,.0f}".format(budget.labour_cost) }}</td>
+                    <td style="padding: 1rem;">₹{{ "{:,.0f}".format(budget.material_cost) }}</td>
+                    <td style="padding: 1rem;">₹{{ "{:,.0f}".format(budget.equipment_cost) }}</td>
+                    <td style="padding: 1rem; font-weight: 600;">₹{{ "{:,.0f}".format(budget.labour_cost +
+                        budget.material_cost + budget.equipment_cost + budget.transport_cost +
+                        budget.administrative_cost + budget.miscellaneous_cost) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination mt-4" style="display: flex; justify-content: center; gap: 1rem; margin-top: 2rem;">
+        {% if page > 1 %}
+        <a href="?page={{ page - 1 }}" class="btn btn-secondary btn-sm">Previous</a>
+        {% endif %}
+        <span style="align-self: center;">Page {{ page }} of {{ (total // per_page) + 1 }}</span>
+        {% if page * per_page < total %} <a href="?page={{ page + 1 }}" class="btn btn-secondary btn-sm">Next</a>
+            {% endif %}
+    </div>
+</div>
+{% endblock %}

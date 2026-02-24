@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Contractor - CONman{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 class="mb-4"><i class="fas fa-user-tie"></i> Manage Contractors</h2>
+
+    <form method="GET" class="mb-4" style="display: flex; gap: 0.5rem;">
+        <input type="text" name="search" class="form-control" placeholder="Search by contractor or tender..."
+            value="{{ search_query }}">
+        <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Search</button>
+    </form>
+
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 2px solid var(--secondary); text-align: left;">
+                    <th style="padding: 1rem;">Tender ID</th>
+                    <th style="padding: 1rem;">Tender Name</th>
+                    <th style="padding: 1rem;">Contractor Name</th>
+                    <th style="padding: 1rem;">Contractor ID</th>
+                    <th style="padding: 1rem;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tender in tenders %}
+                <tr style="border-bottom: 1px solid rgba(0,0,0,0.1);">
+                    <td style="padding: 1rem;">{{ tender.tender_id }}</td>
+                    <td style="padding: 1rem;">{{ tender.tender_name }}</td>
+                    <td style="padding: 1rem;">{{ tender.contractor_name }}</td>
+                    <td style="padding: 1rem;">{{ tender.contractor_id }}</td>
+                    <td style="padding: 1rem; display: flex; gap: 0.5rem;">
+                        <button class="btn btn-primary btn-sm"
+                            onclick="showUpdate('{{ tender.tender_id }}', '{{ tender.contractor_name }}', '{{ tender.contractor_id }}', '{{ tender.buy_price }}')">
+                            Update
+                        </button>
+                        <form method="POST" style="display: inline;">
+                            <input type="hidden" name="tender_id" value="{{ tender.tender_id }}">
+                            <input type="hidden" name="action" value="remove">
+                            <button type="submit" class="btn btn-danger btn-sm"
+                                onclick="return confirm('Remove contractor from this tender?')">
+                                Remove
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Update Form -->
+    <div id="update-form"
+        style="display: none; margin-top: 3rem; padding: 2rem; border-radius: 1rem; background: rgba(0,0,0,0.05);">
+        <h3>Update Contractor Info</h3>
+        <form method="POST" class="mt-3">
+            <input type="hidden" name="tender_id" id="upd_tender_id">
+            <input type="hidden" name="action" value="update">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label>Contractor Name</label>
+                    <input type="text" name="contractor_name" id="upd_name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Contractor ID</label>
+                    <input type="number" name="contractor_id" id="upd_id" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Buy Price (Paid Amount)</label>
+                    <input type="number" step="0.01" name="buy_price" id="upd_price" class="form-control" required>
+                </div>
+            </div>
+            <div class="mt-3">
+                <button type="submit" class="btn btn-success">Save Changes</button>
+                <button type="button" class="btn btn-secondary"
+                    onclick="document.getElementById('update-form').style.display='none'">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function showUpdate(tid, name, id, price) {
+        document.getElementById('update-form').style.display = 'block';
+        document.getElementById('upd_tender_id').value = tid;
+        document.getElementById('upd_name').value = name;
+        document.getElementById('upd_id').value = id;
+        document.getElementById('upd_price').value = price;
+        window.scrollTo({
+            top: document.getElementById('update-form').offsetTop - 100,
+            behavior: 'smooth'
+        });
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Reviews - CONman{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 class="mb-4"><i class="fas fa-list-check"></i> Manage Citizen Reviews</h2>
+
+    <form method="GET" class="mb-4" style="display: flex; gap: 0.5rem;">
+        <input type="text" name="search" class="form-control" placeholder="Search by name or citizen ID..."
+            value="{{ search_query }}">
+        <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Search</button>
+    </form>
+
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 2px solid var(--secondary); text-align: left;">
+                    <th style="padding: 1rem;">ID</th>
+                    <th style="padding: 1rem;">Name</th>
+                    <th style="padding: 1rem;">Rating</th>
+                    <th style="padding: 1rem;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for review in reviews %}
+                <tr style="border-bottom: 1px solid rgba(0,0,0,0.1);">
+                    <td style="padding: 1rem;">{{ review.person_id }}</td>
+                    <td style="padding: 1rem;">{{ review.name }}</td>
+                    <td style="padding: 1rem;">{{ review.experience_with_project }}</td>
+                    <td style="padding: 1rem; display: flex; gap: 0.5rem;">
+                        <button class="btn btn-primary btn-sm" onclick="editReview({{ review | tojson }})">
+                            Edit
+                        </button>
+                        <form method="POST" style="display: inline;">
+                            <input type="hidden" name="person_id" value="{{ review.person_id }}">
+                            <input type="hidden" name="action" value="delete">
+                            <button type="submit" class="btn btn-danger btn-sm"
+                                onclick="return confirm('Delete this review?')">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Edit Section -->
+    <div id="edit-review-section"
+        style="display: none; margin-top: 3rem; padding-top: 2rem; border-top: 2px dashed var(--secondary);">
+        <h3>Edit Feedback for: <span id="review-person-name"></span></h3>
+        <form method="POST" class="mt-3">
+            <input type="hidden" name="person_id" id="review_person_id">
+            <input type="hidden" name="action" value="update">
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" name="name" id="rev_name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Area</label>
+                    <input type="text" name="area" id="rev_area" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Region</label>
+                    <input type="text" name="region" id="rev_region" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Rating</label>
+                    <select name="experience_with_project" id="rev_rating" class="form-control">
+                        <option value="Very Satisfied">Very Satisfied</option>
+                        <option value="Satisfied">Satisfied</option>
+                        <option value="Average">Average</option>
+                        <option value="Dissatisfied">Dissatisfied</option>
+                        <option value="Very Dissatisfied">Very Dissatisfied</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group mt-3">
+                <label>Review Text</label>
+                <textarea name="reviews_on_project" id="rev_text" class="form-control" rows="3" required></textarea>
+            </div>
+            <div class="mt-3">
+                <button type="submit" class="btn btn-success">Update Feedback</button>
+                <button type="button" class="btn btn-secondary"
+                    onclick="document.getElementById('edit-review-section').style.display='none'">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function editReview(rev) {
+        document.getElementById('edit-review-section').style.display = 'block';
+        document.getElementById('review_person_id').value = rev.person_id;
+        document.getElementById('review-person-name').textContent = rev.name;
+        document.getElementById('rev_name').value = rev.name;
+        document.getElementById('rev_area').value = rev.area;
+        document.getElementById('rev_region').value = rev.region;
+        document.getElementById('rev_rating').value = rev.experience_with_project;
+        document.getElementById('rev_text').value = rev.reviews_on_project;
+
+        window.scrollTo({
+            top: document.getElementById('edit-review-section').offsetTop - 100,
+            behavior: 'smooth'
+        });
+    }
+</script>
+{% endblock %}

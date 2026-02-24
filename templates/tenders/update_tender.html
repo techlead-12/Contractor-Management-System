@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Update Tender - CONman{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 class="mb-4"><i class="fas fa-edit"></i> Update Tender</h2>
+
+    <form method="GET" class="mb-4" style="display: flex; gap: 0.5rem;">
+        <input type="text" name="search" class="form-control" placeholder="Search by name or ID..."
+            value="{{ search_query }}">
+        <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Search</button>
+    </form>
+
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 2px solid var(--secondary); text-align: left;">
+                    <th style="padding: 1rem;">ID</th>
+                    <th style="padding: 1rem;">Name</th>
+                    <th style="padding: 1rem;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tender in tenders %}
+                <tr style="border-bottom: 1px solid rgba(0,0,0,0.1);">
+                    <td style="padding: 1rem;">{{ tender.tender_id }}</td>
+                    <td style="padding: 1rem;">{{ tender.tender_name }}</td>
+                    <td style="padding: 1rem;">
+                        <button class="btn btn-primary btn-sm" onclick="editTender({{ tender | tojson }})">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Edit Modal / Form (Simplified as section) -->
+    <div id="edit-section"
+        style="display: none; margin-top: 3rem; padding-top: 2rem; border-top: 2px dashed var(--secondary);">
+        <h3>Editing: <span id="editing-name"></span></h3>
+        <form method="POST">
+            <input type="hidden" id="tender_id" name="tender_id">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem;">
+                <div class="form-group">
+                    <label for="edit_tender_name">Tender Name</label>
+                    <input type="text" id="edit_tender_name" name="tender_name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit_region">Region</label>
+                    <input type="text" id="edit_region" name="region" class="form-control" required>
+                </div>
+                <!-- ... add other fields as needed ... -->
+                <div class="form-group">
+                    <label for="edit_budget">Budget</label>
+                    <input type="number" step="0.01" id="edit_budget" name="budget" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit_expected_duration">Duration (Days)</label>
+                    <input type="number" id="edit_expected_duration" name="expected_duration" class="form-control"
+                        required>
+                </div>
+            </div>
+            <div class="mt-4">
+                <button type="submit" class="btn btn-success">Update Changes</button>
+                <button type="button" class="btn btn-secondary"
+                    onclick="document.getElementById('edit-section').style.display='none'">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function editTender(tender) {
+        document.getElementById('edit-section').style.display = 'block';
+        document.getElementById('editing-name').textContent = tender.tender_name;
+        document.getElementById('tender_id').value = tender.tender_id;
+        document.getElementById('edit_tender_name').value = tender.tender_name;
+        document.getElementById('edit_region').value = tender.region;
+        document.getElementById('edit_budget').value = tender.budget;
+        document.getElementById('edit_expected_duration').value = tender.expected_duration;
+
+        window.scrollTo({
+            top: document.getElementById('edit-section').offsetTop - 100,
+            behavior: 'smooth'
+        });
+    }
+</script>
+{% endblock %}
